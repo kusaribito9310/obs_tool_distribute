@@ -1,6 +1,6 @@
 # OBSTool 完全操作ガイド
 
-対象: OBSTool 1.0.31 / Windows 10・11（64bit）
+対象: OBSTool 1.0.32 / Windows 10・11（64bit）
 
 OBSToolは、Discordのボイスチャンネル参加者・発言状態・テキストチャットを、OBSのブラウザソースへ透過表示するローカルアプリです。処理は利用者のPC上で動き、常時稼働サーバーやNode.jsのインストールは必要ありません。
 
@@ -72,7 +72,7 @@ Discordの定期的な権限・表示名確認でチャットの枠を作り直�
 初めて使う場合は次から最新版を取得できます。
 
 - [推奨：最新版インストーラー](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool-Setup.exe)
-- [インストール不要：ZIP版（実行環境・操作ガイド一式）](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.31/OBSTool-1.0.31-folder.zip)
+- [インストール不要：ZIP版（実行環境・操作ガイド一式）](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.32/OBSTool-1.0.32-folder.zip)
 - [従来の単体EXE](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool.exe)
 - [配布ページ](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest)
 
@@ -107,11 +107,10 @@ Windows SmartScreenが表示された場合は、配布元とファイル名を�
 
 ### 5. 表示対象を保存する
 
-1. OBSToolの「Guild（サーバー）ID」へコピーしたIDを貼り付けます。
-2. 「取得」を押します。
-3. カテゴリを選びます。
-4. 表示するVCとテキストチャンネルへチェックを入れます。
-5. 「保存して反映」を押します。
+1. 初めて使うサーバーは、OBSToolの「サーバーID」にコピーしたIDを貼り付けて「取得」を押します。取得したサーバーは、同じDiscordアカウントなら次回から「サーバー履歴」で名前を選べます。
+2. カテゴリを選びます。
+3. 表示するVCとテキストチャンネルへチェックを入れます。
+4. 「保存して反映」を押します。
 
 ## Discord連携設定
 
