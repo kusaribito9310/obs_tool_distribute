@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBSTool 画像付き操作ガイド</title>
+  <style>
+    :root { color-scheme: dark; --bg:#11111b; --panel:#181825; --panel2:#1e1e2e; --text:#cdd6f4; --muted:#a6adc8; --blue:#89b4fa; --green:#a6e3a1; --yellow:#f9e2af; --red:#f38ba8; --line:#45475a; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Yu Gothic UI",Meiryo,sans-serif; line-height:1.75; }
+    a { color:var(--blue); }
+    code { background:#313244; border-radius:5px; padding:.12em .4em; overflow-wrap:anywhere; }
+    pre { overflow:auto; background:#0d0d16; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    pre code { padding:0; background:transparent; }
+    header { padding:48px 24px 36px; background:linear-gradient(135deg,#1e1e2e,#181825 55%,#24273a); border-bottom:1px solid var(--line); }
+    header .inner, main { max-width:1120px; margin:auto; }
+    h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.2rem); color:#f5c2e7; }
+    header p { margin:6px 0; color:var(--muted); }
+    .layout { max-width:1400px; margin:auto; display:grid; grid-template-columns:280px minmax(0,1120px); gap:24px; padding:24px; align-items:start; }
+    nav { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
+    nav strong { display:block; margin-bottom:8px; color:var(--yellow); }
+    nav a { display:block; padding:5px 8px; color:var(--muted); text-decoration:none; border-radius:5px; }
+    nav a:hover { color:var(--text); background:#313244; }
+    main { width:100%; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:clamp(18px,3vw,32px); margin-bottom:22px; }
+    h2 { margin-top:0; color:var(--blue); border-bottom:1px solid var(--line); padding-bottom:8px; }
+    h3 { margin-top:1.8em; color:#cba6f7; }
+    h4 { color:var(--yellow); }
+    table { width:100%; border-collapse:collapse; margin:14px 0; }
+    th,td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+    th { background:#313244; color:var(--yellow); }
+    .callout { border-left:4px solid var(--blue); background:var(--panel2); border-radius:6px; padding:12px 16px; margin:16px 0; }
+    .warn { border-left-color:var(--yellow); }
+    .danger { border-left-color:var(--red); }
+    .ok { border-left-color:var(--green); }
+    .steps { counter-reset:step; list-style:none; padding:0; }
+    .steps > li { counter-increment:step; margin:12px 0; padding:10px 12px 10px 48px; position:relative; background:var(--panel2); border-radius:8px; }
+    .steps > li::before { content:counter(step); position:absolute; left:12px; top:10px; width:25px; height:25px; display:grid; place-items:center; border-radius:50%; background:var(--blue); color:#11111b; font-weight:700; }
+    details { background:var(--panel2); border:1px solid var(--line); border-radius:8px; margin:10px 0; padding:0 14px; }
+    summary { cursor:pointer; padding:13px 0; color:var(--yellow); font-weight:700; }
+    details > :not(summary) { margin-left:4px; }
+    .download { display:inline-block; margin:5px 8px 5px 0; padding:9px 14px; background:var(--blue); color:#11111b; border-radius:7px; text-decoration:none; font-weight:700; }
+    .screenshot { margin:18px 0 24px; width:fit-content; max-width:100%; break-inside:avoid; }
+    .screenshot a { display:block; width:fit-content; max-width:100%; border-radius:8px; }
+    .screenshot img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+    .screenshot a:is(:hover,:focus-visible) { outline:2px solid var(--blue); outline-offset:3px; }
+    .screenshot figcaption { max-width:65ch; margin-top:8px; color:var(--muted); font-size:.9rem; line-height:1.6; }
+    .screenshots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+    .screenshots > .screenshot { margin-top:8px; }
+    [id] { scroll-margin-top:16px; }
+    footer { color:var(--muted); text-align:center; padding:30px; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; padding:12px; } nav { position:static; max-height:none; } }
+    @media (max-width:620px) { .screenshots { grid-template-columns:1fr; gap:0; } th,td { padding:8px; overflow-wrap:anywhere; } th:first-child { width:33%; } }
+    @media print { :root { color-scheme:light; } body { background:white; color:#222; } header,section,nav { background:white; color:#222; border-color:#aaa; } .layout { display:block; padding:0; } nav { position:static; } a { color:#075aa6; } code,pre,th,.steps>li,.callout,details { background:#f3f3f3; color:#222; } section { break-inside:avoid-page; } }
+  </style>
+</head>
+<body>
+  <header><div class="inner">
+    <h1>OBSTool 画像付き操作ガイド</h1>
+    <p>DiscordのVC・発言状態・テキストチャットをOBSへ表示するWindows用ローカルアプリ</p>
+    <p>OBSTool 1.0.31 / Windows 10・11（64bit）</p>
+    <p>画像はサンプルデータで動かしたOBSToolとOBSの画面です。クリックすると拡大できます。</p>
+  </div></header>
+
+  <div class="layout">
+    <nav aria-label="目次">
+      <strong>目次</strong>
+      <a href="#latest-ui">画面の概要と主な機能</a>
+      <a href="#requirements">必要なもの</a>
+      <a href="#setup">初回セットアップ</a>
+      <a href="#discord">Discord連携設定</a>
+      <a href="#vc-options">VCごとの表示設定</a>
+      <a href="#design">デザイン設定</a>
+      <a href="#preview">プレビューと配置</a>
+      <a href="#obs">OBSへの追加</a>
+      <a href="#daily">通常の使い方</a>
+      <a href="#presets">プリセットと初期化</a>
+      <a href="#security">権限・認証・保存</a>
+      <a href="#update">最新版への更新</a>
+      <a href="#trouble">トラブルシューティング</a>
+      <a href="#operator">配布者・管理者向け</a>
+    </nav>
+
+    <main>
+<section id="latest-ui"><h2>画面の概要と主な機能</h2><h3>画面の操作</h3><p>表示名を更新するボタンは上部に常設しています。Discord・デザインのどちらのタブでも、スクロールせずに押せます。</p>
+<figure class="screenshot"><a href="guide-images/overview.png" target="_blank" rel="noopener" aria-label="OBSToolの画面全体を拡大"><img src="guide-images/overview.png" width="1440" height="993" alt="左にDiscord連携設定、右にVCとチャットのプレビューと配置の数値欄、左下に保存して反映ボタンがあるOBSToolの画面"></a><figcaption>左のタブで表示対象やデザインを設定し、右のプレビューで確認します。左下の「保存して反映」でOBSへ適用します。</figcaption></figure>
+<p>下部は「設定」と「保存して反映」です。「設定」内にはプリセット、配信反映の一時停止、リセットをまとめています。一時停止中だけ上部に状態と「再開する」を表示します。</p>
+<figure class="screenshot"><a href="guide-images/settings.png" target="_blank" rel="noopener" aria-label="設定メニューを拡大"><img src="guide-images/settings.png" width="310" height="464" loading="lazy" alt="設定メニューにプリセット、配信への反映を一時停止、アプリの更新、手動更新・復元、配置のリセット、既定値への復元が並ぶ"></a><figcaption>左下の「設定」でプリセット・一時停止・更新・リセットの操作を開きます。</figcaption></figure>
+<p>Discord設定はサーバー・カテゴリ、表示するチャンネル、キャラクター差し替えの順に操作します。デザイン設定はVC・チャット・共通表示に分け、演出・背景色・文字色を見出しから折りたためます。</p>
+<p>プレビュー右上の「配置の操作方法」でドラッグ操作を確認できます。数値欄とプレビューの操作は連動します。設定メニューは上下キーで選択し、Escで閉じられます。</p>
+<h3>アプリ内更新</h3><p>「設定」→「アプリの更新」を1回押すと、GitHubの正式版を確認します。署名付き更新データがあれば自動で取得・検証し、確認なしで再起動します。更新がなければ進捗画面が閉じ、そのまま使えます。通信・検証に失敗した場合は再起動せず理由を表示します。起動時の自動確認は行いません。</p><p>再起動中はOBS表示が一時的に停止します。未保存の編集内容は「アプリ更新前の編集内容」というプリセットへ退避します。再起動後は保存済み設定を使うため、退避した内容を使う場合はプリセット一覧から読み込みます。「設定」→「手動更新・復元」から手元の更新ファイルや以前の版への復元も利用できます。</p>
+<h3 id="presets">プリセットと初期化</h3><p>「設定」→「プリセット」で名前を入力し、「保存」を押します。編集中のチャンネル選択・デザイン・配置・画像・登録ユーザーを、専用フォルダ <code>%APPDATA%\obs-discord-overlay\presets</code> にJSONとして保存します。先に「保存して反映」を押す必要はなく、プリセット保存だけではOBSの表示は変わりません。同名の保存・取り込みでは上書き確認を表示し、キャンセルすれば元の内容を残します。同名が複数ある場合は最新の1件が対象です。</p>
+<figure class="screenshot"><a href="guide-images/presets.png" target="_blank" rel="noopener" aria-label="プリセット画面を拡大"><img src="guide-images/presets.png" width="520" height="585" loading="lazy" alt="プリセット画面。上部に名前と保存ボタン、下部に一覧と読み込み、上書き、削除、取り込みボタン"></a><figcaption>上の入力欄で新しく保存します。すでにあるプリセットは一覧で選んでから、読み込み・上書き・削除を行います。</figcaption></figure>
+<p>保存結果は画面下部のメッセージで確認できます。「元に戻す」「やり直す」で設定、配置、画像の変更やリセットを戻せます。履歴はこの起動中の編集が対象です。再接続や権限の更新があっても、未保存の編集と履歴を保持します。未保存のまま終了する場合は確認を表示し、下書きを保存して次回起動時に復元できます。プレビュー背景画像は再選択してください。未保存のプリセット読み込みと既定値への初期化には確認を表示します。編集した内容は「保存して反映」を押すまでOBSへ反映しません。</p>
+<p>読み込む場合も「設定」→「プリセット」を開き、名前と保存日時の一覧から選んで「選択したプリセットを読み込む」を押すとプレビューとOBS表示へ適用します。「保存フォルダを開く」からコピー・バックアップもできます。以前のJSONや別のPCの設定は「外部ファイルを取り込む」で一覧に追加してから読み込みます。フォルダへ直接JSONを置いた場合は「一覧を更新」を押してください。</p>
+<p>一覧でプリセットを選び、「選択したプリセットに上書き」を押すと、確認後に編集中の内容で更新します。不要なプリセットは「選択したプリセットを削除」で選んだ項目を削除できます。</p>
+<p>Discord認証情報、Botトークン、RPC Client Secretは含みません。読み込み時は現在のDiscordアカウントの閲覧権限を確認します。読み込めないJSONは一覧から除外して件数を表示します。プリセットはインストール先と別の場所に保存され、アプリの更新や再導入でも残ります。</p>
+<p>「設定」→「すべて既定値に戻す」で登録ユーザーID・名前・画像・配置・デザイン・サーバーとチャンネル選択を初期化します。プレビュー背景も消えます。「保存して反映」で確定します。保存前に終了すれば以前の保存内容を使います。Discord認証は保持します。</p>
+<p>VC枠の既定値は X:0、Y:50、幅:275、高さ:600、拡縮:1.2倍です。保存済みの設定をこの値へ変更する場合は「すべて既定値に戻す」を使います。画像メインのVCには画像サイズを基準とする共通高さを使います。</p>
+<h3>VC画像と参加前の配置</h3><p>画像メイン表示は、空のVCも画像と名前欄の高さを確保し、全チャンネルの高さを揃えます。横幅は手動調整できますが、画像が収まる幅が下限です。長い名前・グリッドの複数行・保存した個別配置に高さが必要な場合も全チャンネルを揃えます。</p>
+<p>参加前のユーザーは「+ ユーザーを追加」でDiscordユーザーIDを登録し、画像URLを入力します。画像メイン・キャラ別の自由配置にすると、プレビュー限定の「事前設定」表示から位置とサイズを準備できます。OBSには実際にVCへ参加した時点で表示され、同じユーザーIDの設定を適用します。</p>
+<p>登録した相手を変更する場合は、対象行の「変更」からユーザーID・表示キャラ名・画像URLを編集し、「変更する」→「保存して反映」で確定します。IDを変更しても個別の位置・幅・画像の高さを引き継ぎます。名前が空欄なら変更先のDiscord表示名を使います。変更先に登録や配置設定がある場合は上書きせず中止し、キャンセル時も元の設定を維持します。</p>
+<p>IDが未定なら空欄のまま「+ ユーザーを追加」を押すと、仮ユーザーを複数追加できます。画像がなくても仮アイコンで配置を確認できます。「画像メイン」＋「個別配置」で調整し、「保存して反映」で保存します。後から「変更」でIDを指定しても画像・名前・配置を引き継ぎ、IDを空欄に戻しても配置を保持します。仮ユーザーはプリセットにも保存されます。仮ユーザーや未参加者はプレビュー専用で、OBS本番には実際の参加者だけを表示します。</p>
+<p>非発言時のグレースケールは色だけを変え、画像の透明度を下げません。「発言中に拡大」は話している間は倍率を維持し、発話が終了すると元へ戻ります。</p>
+<h3>チャットの定期更新</h3><p>Discordの定期的な権限・表示名確認でチャットの枠を作り直さないようにしました。同じ設定の通知では表示済みメッセージ、画像、スクロール位置を維持します。</p></section>
+
+      <section id="requirements">
+        <h2>必要なもの</h2>
+        <ul>
+          <li>Windows 10 / 11（64bit）</li>
+          <li>Discordデスクトップ版</li>
+          <li>OBS Studio</li>
+          <li>インターネット接続</li>
+          <li>対象サーバーへ導入済みの専用Bot</li>
+        </ul>
+        <p>処理は利用者のPC上で動きます。常時稼働サーバー、Node.js、npmのインストールは不要です。ブラウザー版Discordだけでは本人認証と発言検知を利用できません。</p>
+        <p>
+          <a class="download" href="https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool-Setup.exe">推奨：最新版インストーラー</a>
+          <a class="download" href="https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.31/OBSTool-1.0.31-folder.zip">インストール不要：ZIP版（実行環境・操作ガイド一式）</a>
+          <a class="download" href="https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool.exe">従来の単体EXE</a>
+          <a class="download" href="https://github.com/kusaribito9310/obs_tool_distribute/releases/latest">配布ページ</a>
+        </p>
+      </section>
+
+      <section id="setup">
+        <h2>初回セットアップ</h2>
+        <ol class="steps">
+          <li>Discordデスクトップ版を起動し、配信で使用する本人のアカウントへログインします。</li>
+          <li><code>OBSTool-Setup.exe</code>を起動してインストール先とショートカットを選び、導入後にOBSToolを起動します。インストール先には <code>Uninstall OBSTool.exe</code> も作成されます。従来の単体EXEは任意のフォルダーへ保存して直接起動できます。</li>
+          <li>インストーラーを使わない場合はZIP版を右クリック→「すべて展開」で解凍し、<code>OBSTool-folder</code> 内の <code>OBSTool.exe</code> を起動してください。EXEだけを取り出さず、フォルダ全体を保持します。操作ガイドは <code>START_HERE.html</code>、ZIP版の案内は <code>README.txt</code> に同梱しています。設定・認証情報はインストーラー版と同じ保存先を使うため、切り替え前に起動中のOBSToolを終了してください。</li>
+          <li>1.0.28から、ZIP版・インストーラー版の内部ファイルを <code>_internal</code> にまとめています。表にある <code>OBSTool.exe</code> から起動し、内部フォルダは削除・移動しないでください。旧版もこの構成にする場合は新しいZIPを別フォルダに展開するか、最新版インストーラーで再導入します。アプリ内更新だけではフォルダ構成は変わりません。</li>
+          <li>初回だけDiscordの連携画面を承認します。通常の再起動では保存済み認証を使用します。</li>
+          <li>Discordの開発者モードを有効にし、対象サーバーを右クリックして「サーバーIDをコピー」します。</li>
+          <li>「サーバーID」へ貼り付けて「取得」を押し、カテゴリ・VC・テキストチャンネルを選びます。</li>
+          <li>「保存して反映」を押します。</li>
+        </ol>
+        <figure class="screenshot"><a href="guide-images/discord-setup.png" target="_blank" rel="noopener" aria-label="サーバー・カテゴリの画面を拡大"><img src="guide-images/discord-setup.png" width="599" height="282" loading="lazy" alt="Discord連携設定のサーバーID欄、取得ボタン、カテゴリの選択欄"></a><figcaption>サーバーIDを貼り付けて「取得」を押し、表示したい部屋が入っているカテゴリを選びます。</figcaption></figure>
+        <div class="callout warn">SmartScreenが表示された場合は、GitHubの正式な配布ページから取得したことを確認し、「詳細情報」→「実行」を選択します。現在のexeはコード署名されていません。</div>
+      </section>
+
+      <section id="discord">
+        <h2>Discord連携設定</h2>
+        <h3>利用者と表示名</h3>
+        <p>画面上部には、Discordで本人確認できている利用者が表示されます。「表示名を更新」は、表示対象VCの参加者と表示済みチャット投稿者の名前・画像を即時取得します。自動確認は約15秒ごとです。</p>
+        <p>名前はサーバー内ニックネーム、Discord表示名、ユーザー名の順で採用します。キャラクター名を設定した場合は固定名が優先されます。</p>
+
+        <h3>カテゴリとチャンネル</h3>
+        <p>本人とBotの両方が閲覧できる対象だけが一覧へ表示されます。本人に権限がない鍵付きチャンネルは、Botが管理者でも表示されません。</p>
+        <figure class="screenshot"><a href="guide-images/channel-selection.png" target="_blank" rel="noopener" aria-label="表示チャンネルの選択画面を拡大"><img src="guide-images/channel-selection.png" width="599" height="387" loading="lazy" alt="メイン卓と控え室、セッションログにチェックが入っている一覧。任意順ではVCの右側に上下ボタンが表示される"></a><figcaption>表示するVCとテキストチャンネルにチェックを入れます。「任意に並べる」を選ぶと、上下ボタンでVCの順序を変えられます。</figcaption></figure>
+        <h3 id="vc-options">VCごとの表示設定</h3>
+        <p>部屋名の右端の「▼」を押して、参加者の並び方・間隔・アイコンサイズを調整します。別の部屋を開くと前の部屋の設定が閉じます。</p>
+        <figure class="screenshot"><a href="guide-images/vc-closed.png" target="_blank" rel="noopener" aria-label="VC設定を開く前の画面を拡大"><img src="guide-images/vc-closed.png" width="569" height="94" loading="lazy" alt="設定が閉じたVC一覧。矢印がメイン卓の右端の下向きボタンを指している"></a><figcaption>メイン卓の右にある「▼」を押します。</figcaption></figure>
+        <figure class="screenshot"><a href="guide-images/vc-options.png" target="_blank" rel="noopener" aria-label="VC設定を開いた後の画面を拡大"><img src="guide-images/vc-options.png" width="569" height="150" loading="lazy" alt="メイン卓の設定が開き、並び方が横一列、間隔が20px、アイコンが64pxに設定されている"></a><figcaption>この例では横一列・20px間隔・64pxアイコンです。「▲」で閉じ、調整後は「保存して反映」を押します。</figcaption></figure>
+        <table>
+          <thead><tr><th>項目</th><th>機能</th></tr></thead>
+          <tbody>
+            <tr><td>監視ボイスチャンネル</td><td>参加者と発言状態を表示します。</td></tr>
+            <tr><td>各VCの表示設定</td><td>VC名の右にある「▼」で、並び方・間隔・アイコンサイズを開きます。「▲」で閉じます。</td></tr>
+            <tr><td>各VCの並び方</td><td>縦一列・横一列を個別に選べます。共通設定ではアイコンは縦並び、画像はデザイン設定に従います。分割表示の有無にかかわらず使えます。</td></tr>
+            <tr><td>各VCの間隔 (px)</td><td>参加者同士の間隔を0〜200pxで調整します。空欄は標準値（アイコン8px・画像10px）です。画像の自由配置では適用されません。プレビューで確認し、「保存して反映」でOBSへ反映します。</td></tr>
+            <tr><td>各VCのアイコン (px)</td><td>通常のアイコン表示の大きさを16〜256pxで指定します。空欄は48pxです。画像メイン表示は立ち絵の高さ・個別配置で調整します。</td></tr>
+            <tr><td>監視テキストチャンネル</td><td>新着メッセージと起動時の直近履歴を表示します。</td></tr>
+            <tr><td>Discordと同じ</td><td>Discord上のVC位置順です。</td></tr>
+            <tr><td>任意に並べる</td><td>上下ボタンでVCの順番を決めます。</td></tr>
+            <tr><td>50音順</td><td>日本語名を基準にVCを並べます。</td></tr>
+          </tbody>
+        </table>
+        <p>プレビュー上部の「配置をロック」は枠と自由配置キャラのドラッグ移動・サイズ変更を防ぎます。数値入力は可能です。「中央・端に吸着」は移動時に画面や他の枠・キャラへ位置を合わせ、黄色のガイドを表示します。両設定は保存・プリセット・元に戻すの対象です。</p>
+        <p>「発言テスト（プレビューのみ）」では全員または特定の参加者の演出を確認できます。未参加でも仮ユーザーで準備できます。「実際の発言状態」で通常表示に戻ります。発言テストはOBSへ反映されず、保存もされません。</p>
+        <p>過去ログには本人とBotの「チャンネルを見る」「メッセージ履歴を読む」が必要です。新着本文にはBot側のMessage Content Intentも必要です。</p>
+
+        <h3 id="characters">キャラクター差し替え</h3>
+        <figure class="screenshot"><a href="guide-images/characters.png" target="_blank" rel="noopener" aria-label="キャラクター差し替えの画面を拡大"><img src="guide-images/characters.png" width="599" height="575" loading="lazy" alt="登録したキャラクター名と立ち絵が表示されている一覧。下段にID未設定の仮ユーザーがいる"></a><figcaption>登録済みの行では名前・画像を変更できます。ID欄を空にして追加すると、プレビューで事前配置できる仮ユーザーになります。</figcaption></figure>
+        <ul>
+          <li><strong>表示キャラ名:</strong> Discord名の代わりに使う固定名</li>
+          <li><strong>立ち絵・画像:</strong> 「画像を選ぶ」でファイルを読み込むか画像URLを入力します。サムネイルで確認でき、失敗時はエラーを表示します。「解除」でDiscordアイコンに戻します。</li>
+        </ul>
+        <p>参加前に準備する場合は、「Discord ユーザーID」に対象者の17〜20桁のIDを入力し、「+ ユーザーを追加」を押します。名前と画像URLを保存しておくと、その人が選択中のVCへ参加した時点で自動適用されます。登録はユーザーIDを基準にするため、Discordの表示名が変わっても維持されます。</p>
+        <p>登録済みユーザーは参加していない間も一覧に残ります。不要になったときは「削除」を押してから保存してください。</p>
+        <p>PCから直接開けるHTTPS画像を推奨します。期限付きURL、ログインが必要なURL、WebページのURLは表示できないことがあります。</p>
+      </section>
+
+      <section id="design">
+        <h2>デザイン設定</h2>
+        <h3>表示方法</h3>
+        <div class="screenshots">
+          <figure class="screenshot"><a href="guide-images/design-layout.png" target="_blank" rel="noopener" aria-label="VCのデザイン設定を拡大"><img src="guide-images/design-layout.png" width="599" height="224" loading="lazy" alt="VCのデザイン設定。チャンネル別の分割表示と画像メイン表示をオンにし、キャラ別の自由配置を選んだ例"></a><figcaption>参加者の立ち絵を個別に置く例です。「画像メインで表示」をオンにして「キャラ別の自由配置」を選びます。</figcaption></figure>
+          <figure class="screenshot"><a href="guide-images/design-chat.png" target="_blank" rel="noopener" aria-label="チャットのデザイン設定を拡大"><img src="guide-images/design-chat.png" width="599" height="162" loading="lazy" alt="チャットの表示方法でチャンネルごとの自由配置を選んだ例"></a><figcaption>チャットは「チャンネルごとに自由に配置する」を選ぶと、枠を個別に移動できます。</figcaption></figure>
+        </div>
+        <ul>
+          <li><strong>チャットの表示方法:</strong> チャンネル別の縦並び・時系列で1枠・チャンネルごとの自由配置から1つ選びます。</li>
+          <li><strong>VCをチャンネルごとに分割表示:</strong> VC別に独立配置できます。</li>
+          <li><strong>VC参加者を画像メインで表示:</strong> 立ち絵向け表示へ切り替えます。</li>
+          <li><strong>各チャンネルのタイトルを表示:</strong> オフにするとVC・テキストチャンネルの見出しを隠します。</li>
+          <li><strong>VC参加者の名前を表示:</strong> オフにすると参加者名を隠します。画像表示の名前は画像下部で複数行に折り返します。</li>
+        </ul>
+        <p>画像表示・発光・拡大・グレースケールの設定は、それぞれの機能が有効なときだけ表示します。隠した設定値は保持します。</p>
+        <table>
+          <thead><tr><th>画像の並べ方</th><th>動作</th></tr></thead>
+          <tbody>
+            <tr><td>グリッド</td><td>枠内へ格子状に並べます。</td></tr>
+            <tr><td>横一列</td><td>参加者を横方向へ並べます。</td></tr>
+            <tr><td>キャラ別の自由配置</td><td>各参加者をドラッグできます。クリックした参加者が手前になります。右端の青いハンドルで横幅、右下のピンク色ハンドルで縦横比を保った拡大・縮小ができます。</td></tr>
+          </tbody>
+        </table>
+
+        <h3>発言中の演出</h3>
+        <p>「跳ねる」「発光・ネオン」「拡大」は複数同時に使えます。拡大倍率は1.00～2.00倍、発光色と発光対象、非発言時グレーの強さも設定できます。</p>
+        <figure class="screenshot"><a href="guide-images/speaking.png" target="_blank" rel="noopener" aria-label="発言演出の設定を拡大"><img src="guide-images/speaking.png" width="599" height="319" loading="lazy" alt="跳ねる、発光、拡大、非発言時グレースケールを有効にした設定画面"></a><figcaption>演出をオンにすると、倍率や発光色などの設定が表示されます。</figcaption></figure>
+
+        <h3>色と透明度</h3>
+        <p>VC枠・チャット枠の背景色、透明度、文字色を個別に設定できます。画像メイン表示では「画像の名前背景」で画像下の名前ラベルの色と透明度を、「画像の名前サイズ」で文字サイズ（8～72px）を指定します。文字色は「VC文字色」を使います。名前を隠すには「VC参加者の名前を表示」をオフにします。</p>
+        <p>背景の濃さは0%で完全透明、100%で不透明です。各スライダーと数値欄は連動し、詳しい値は「色コード」を開くと確認できます。変更はすぐプレビューに反映され、再起動後も残すには「保存して反映」を押します。</p>
+        <div class="screenshots">
+          <figure class="screenshot"><a href="guide-images/appearance.png" target="_blank" rel="noopener" aria-label="背景色と濃さの設定を拡大"><img src="guide-images/appearance.png" width="599" height="346" loading="lazy" alt="VC枠、チャット枠、画像下の名前欄の背景色と濃さ、名前のサイズを調整する欄"></a><figcaption>背景色の横のスライダーや数値欄で、背景の濃さを調整します。</figcaption></figure>
+          <figure class="screenshot"><a href="guide-images/text-colors.png" target="_blank" rel="noopener" aria-label="文字色の設定を拡大"><img src="guide-images/text-colors.png" width="599" height="114" loading="lazy" alt="VC文字色とチャット文字色を個別に選べる欄"></a><figcaption>「文字色」でVCとチャットの文字色をそれぞれ選びます。</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="preview">
+        <h2>プレビューと配置</h2>
+        <p>右側のプレビューは1920×1080基準です。OBSでシーンのスクリーンショットを保存し、プレビュー上部の「OBSシーン画像を読み込む」で選ぶと、シーンを背景にVC・チャットの位置やサイズを調整できます。ブラウザソース自体をOBSで非表示にしてから撮影すると、二重表示を避けられます。</p>
+        <p>画像はプレビュー全体へ合わせて表示されます。「背景を消す」で黒い背景に戻ります。背景画像はこの編集画面だけで使用し、配信画面や設定ファイルには保存しません。シーンの内容が変わったら画像を選び直してください。</p>
+        <figure class="screenshot"><a href="guide-images/preview.png" target="_blank" rel="noopener" aria-label="背景を読み込んだプレビューを拡大"><img src="guide-images/preview.png" width="756" height="526" loading="lazy" alt="サンプルのシーン画像を背景に、左側に立ち絵とVC枠、右側にチャット枠を置き、ルカを発言テスト中にしたプレビュー"></a><figcaption>「OBSシーン画像を読み込む」で背景を選ぶと、配信画面を想定して配置を確認できます。「発言テスト」で演出も確認できます。</figcaption></figure>
+        <table>
+          <thead><tr><th>操作</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td>枠をドラッグ</td><td>位置を移動します。</td></tr>
+            <tr><td>辺・四隅をドラッグ</td><td>幅・高さを変更します。</td></tr>
+            <tr><td>Shift＋辺・四隅をドラッグ</td><td>縦横比を保って内容全体を拡大・縮小します。</td></tr>
+            <tr><td>自由配置のキャラをドラッグ</td><td>参加者を個別に移動します。</td></tr>
+            <tr><td>自由配置のキャラ右端をドラッグ</td><td>画像幅を変更します。名前の折り返しと選択範囲も追従します。</td></tr>
+            <tr><td>自由配置のキャラ右下をドラッグ</td><td>画像を縦横比を保ったまま拡大・縮小します。</td></tr>
+            <tr><td>位置リセット</td><td>枠とキャラクター個別配置を初期位置へ戻します。</td></tr>
+          </tbody>
+        </table>
+        <p>数値欄ではX・Y座標、横幅、高さ、拡大率、立ち絵の高さ、画像の重なりを調整できます。高さ0は自動です。分割表示では上部のチャンネルボタンから編集対象を選びます。</p>
+        <figure class="screenshot"><a href="guide-images/placement.png" target="_blank" rel="noopener" aria-label="座標とサイズの設定を拡大"><img src="guide-images/placement.png" width="756" height="423" loading="lazy" alt="数値欄の上部にメイン卓、控え室、セッションログの切り替えボタンが並ぶ。選択したVCのX、Y、横幅、高さなどを指定できる"></a><figcaption>分割表示では、上のボタンで編集するチャンネルを切り替えます。</figcaption></figure>
+        <p>設定欄とプレビュー欄の間にある縦線を左右へドラッグすると、画面上の表示幅を調整できます。この幅調整はOBSの配置値には影響しません。</p>
+        <div class="callout">プレビューへの変更は即時反映されます。再起動後も残すには「保存して反映」を押してください。</div>
+      </section>
+
+      <section id="obs">
+        <h2>OBSへの追加</h2>
+        <ol class="steps">
+          <li>OBSToolを起動したままにします。</li>
+          <li>OBSで「ブラウザ」ソースを追加します。</li>
+          <li>URLへ <code>http://localhost:8080/overlay</code> を入力します。</li>
+          <li>幅を1920、高さを1080にします。</li>
+          <li>必要に応じて「現在のページのキャッシュを更新」を実行します。</li>
+        </ol>
+        <figure class="screenshot"><a href="guide-images/obs-browser-source.jpg" target="_blank" rel="noopener" aria-label="OBSのブラウザソース設定を拡大"><img src="guide-images/obs-browser-source.jpg" width="722" height="612" loading="lazy" alt="OBSのブラウザソースのプロパティにURL http://localhost:8080/overlay、幅1920、高さ1080を指定した例"></a><figcaption>「ローカルファイル」のチェックを外し、URL・幅・高さを入力して「OK」を押します。</figcaption></figure>
+        <figure class="screenshot"><a href="guide-images/obs-preview.jpg" target="_blank" rel="noopener" aria-label="OBSに表示したサンプルを拡大"><img src="guide-images/obs-preview.jpg" width="1282" height="992" loading="lazy" alt="OBSのシーン上で左にVC参加者、右にテキストチャットが表示されたサンプル"></a><figcaption>OBSのプレビューにサンプルのVC参加者とチャットが表示された状態です。ブラウザソースを映したい素材より上に置きます。</figcaption></figure>
+        <div class="callout warn">OBS用URLへ<code>?mode=editor</code>は付けません。これはOBSTool内部の編集プレビュー専用です。OBSToolを終了するとOBS表示も停止します。</div>
+      </section>
+
+      <section id="daily">
+        <h2>通常の使い方</h2>
+        <p>Discordデスクトップ版 → OBSTool → OBS Studioの順で起動します。</p>
+        <figure class="screenshot"><a href="guide-images/paused.png" target="_blank" rel="noopener" aria-label="一時停止中の表示を拡大"><img src="guide-images/paused.png" width="648" height="112" loading="lazy" alt="画面上部の配信への反映を一時停止中という表示と再開するボタン"></a><figcaption>「設定」→「配信への反映を一時停止」で配信表示を止めて調整できます。復帰するときは上部の「再開する」を押します。</figcaption></figure>
+        <p>「一時停止」は通常の状態配信を止め、一時停止中の保存ではOBSの表示を維持し、「再開する」で保存済みの現在状態と履歴を再送します。権限剥奪、アカウント変更、Discord切断時は安全のため一時停止中でも表示を解除します。</p>
+        <p>チャットは最新500件まで保持します。名前更新、VC状態更新、配置・テーマ変更、ローカル配信接続の一時切断では消えません。チャンネルを切り替えると対象外の履歴は隠れ、同じチャンネルを再選択すると保持中の履歴を再表示します。すべてのテキストチャンネルを選択解除すると履歴を消去します。ローカル配信接続が切れた場合は自動で再接続します。権限解除・アカウント変更による表示リセット、OBSブラウザソースの再読み込み、アプリ再起動では履歴が消えます。</p>
+      </section>
+
+      <section id="security">
+        <h2>権限・認証・保存の仕組み</h2>
+        <h3>閲覧権限</h3>
+        <p>Discordデスクトップ版で本人を確認し、Bot経由で本人のロールとチャンネル個別権限を判定します。権限は約30秒ごとにも確認します。一時的な通信失敗では確認済み表示を維持し、実際の権限変更・アクセス拒否・アカウント変更・DiscordまたはBot切断時に解除します。</p>
+        <h3>保存場所</h3>
+        <table>
+          <thead><tr><th>内容</th><th>場所</th></tr></thead>
+          <tbody>
+            <tr><td>表示・チャンネル設定</td><td><code>%APPDATA%\obs-discord-overlay\user_config.json</code></td></tr>
+            <tr><td>前回の正常な設定</td><td><code>%APPDATA%\obs-discord-overlay\user_config.json.bak</code></td></tr>
+            <tr><td>暗号化Discord認証</td><td><code>%APPDATA%\obs-discord-overlay\rpc-auth.bin</code></td></tr>
+            <tr><td>現在のログ</td><td><code>%APPDATA%\obs-discord-overlay\logs\app.log</code></td></tr>
+            <tr><td>前回ログ</td><td><code>%APPDATA%\obs-discord-overlay\logs\app.previous.log</code></td></tr>
+            <tr><td>UTF-8ではなかった旧ログ</td><td><code>%APPDATA%\obs-discord-overlay\logs\app.invalid-encoding.log</code></td></tr>
+          </tbody>
+        </table>
+        <p><kbd>Win</kbd> + <kbd>R</kbd>でパスを貼り付けると開けます。認証ファイルは同じWindowsユーザーでのみ復号できます。</p>
+        <p>設定保存時には前回の正常な設定をバックアップします。設定ファイルが破損・欠落している場合はバックアップを読み込みます。保存に失敗した場合は変更前の設定を維持するため、空き容量や書き込み権限を確認して再度保存してください。</p>
+      </section>
+
+      <section id="update">
+        <h2>最新版への更新</h2>
+        <p>インストーラー版・ZIP版は「設定」→「アプリの更新」を1回押すだけで、新しい正式版があればGitHubから取得・署名検証して自動再起動します。更新がなければそのまま使えます。手動ファイルや復元は「手動更新・復元」から操作します。以下の旧形式パッチは従来の単体EXE専用で、インストーラー版の本体には使用しないでください。</p>
+        <figure class="screenshot"><a href="guide-images/updates.png" target="_blank" rel="noopener" aria-label="手動更新と復元の画面を拡大"><img src="guide-images/updates.png" width="520" height="511" loading="lazy" alt="アプリの更新画面。実行中の版と更新予約を表示し、手元のファイルから更新や前の版へ戻るボタンがある"></a><figcaption>「手元のファイルから更新」では署名付きの <code>.obstool-update</code> を選びます。予約した更新は「再起動して適用」で実行します。「前の版へ戻る」は復元先があるときに使えます。</figcaption></figure>
+        <p><a class="download" href="https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool-update.exe">最新版の更新パッチ</a></p>
+        <ol class="steps">
+          <li>OBSToolを終了します。</li>
+          <li><code>OBSTool-update.exe</code>を起動します。</li>
+          <li>「参照」で現在使用しているOBSTool exeを選びます。</li>
+          <li>「更新する」を押します。</li>
+        </ol>
+        <p>どの旧版からでもパッチ内蔵の最新版へ直接更新します。更新前のexeは同じフォルダーへ<code>.bak</code>として保存され、AppDataの設定と認証は維持されます。パッチは将来版をオンライン取得しないため、毎回最新のパッチを取得してください。</p>
+      </section>
+
+      <section id="trouble">
+        <h2>トラブルシューティング</h2>
+        <details open><summary>SmartScreenで「WindowsによってPCが保護されました」</summary><p>正式なGitHub配布ページから取得したことを確認し、「詳細情報」→「実行」を選択します。未署名exeのため警告される場合があります。自己署名だけでは配布先で信頼登録しない限り解消しません。</p></details>
+        <details><summary>起動しない / 8080番ポート使用中</summary><ul><li>既存のOBSToolを終了します。</li><li>開発版はターミナルで<code>Ctrl + C</code>を押します。</li><li>タスクマネージャーで残ったOBSTool/Electronを確認します。</li><li>8080番を使う別アプリを終了します。</li></ul></details>
+        <details><summary>Discord認証を何度も求められる</summary><ol><li>Discordデスクトップ版へ本人のアカウントでログインします。</li><li>Discordを先に、OBSToolを後に起動します。</li><li>再承認する場合はOBSTool終了後に<code>%APPDATA%\obs-discord-overlay\rpc-auth.bin</code>だけを削除します。</li></ol></details>
+        <details><summary>「本人の閲覧権限を確認中…」から進まない</summary><ul><li>1.0.17以降へ更新します。</li><li>Botが対象サーバーでオンラインか確認します。</li><li>本人のサーバー参加とサーバーIDを確認します。</li><li>Discord・ネットワーク接続を確認し、「取得」を押し直します。</li></ul></details>
+        <details><summary>カテゴリやチャンネルが出ない</summary><p>本人とBotの両方に「チャンネルを見る」が必要です。カテゴリと子チャンネルの権限が非同期なら子側も確認します。ロール変更後は最大30秒ほど待つか再取得します。</p></details>
+        <details><summary>選択が消える / 元に戻る</summary><p>1.0.17以降へ更新し、最後に「保存して反映」を押します。実際に閲覧権限が外れた対象は安全のため除外されます。1.0.17以降は定期確認、初回取得、Bot再接続、保存前の再取得で選択を維持します。</p></details>
+        <details><summary>OBSに何も表示されない</summary><ul><li>OBSToolを起動したままにします。</li><li>URLを<code>http://localhost:8080/overlay</code>、幅1920、高さ1080にします。</li><li>対象チャンネルを選択して保存します。</li><li>ブラウザソースのキャッシュを更新します。</li></ul></details>
+        <details><summary>VCの発言演出が動かない</summary><p>Discordデスクトップ版、対象VCの選択、演出チェック、RPC接続を確認します。ログにRPC切断がないかも確認してください。</p></details>
+        <details><summary>テキストチャットが表示されない</summary><p>選択と保存、本人・Botの閲覧権限、履歴権限、BotのMessage Content Intentを確認します。Bot自身の投稿は表示しません。</p></details>
+        <details><summary>表示名が変わらない</summary><p>「表示名を更新」を押します。キャラクター名が設定されている場合は固定名が優先されます。</p></details>
+        <details><summary>画像・立ち絵が表示されない</summary><p>「画像を選ぶ」でPNG・JPEG・WebP・GIFを読み込めます（元ファイル20MBまで、GIFは384KBまで）。画像は設定・プリセットに含めて保存し、大きな静止画は長辺1280px以下へ縮小します。URLを使う場合はログイン不要で直接開けるHTTPS画像URLを使い、期限やアクセス制限を確認してください。</p></details>
+        <details><summary>チャットが消えた</summary><p>時間経過だけでは消えません。権限・選択解除、切断、OBS再読み込み、アプリ再起動では消えます。起動時は選択チャンネルの直近履歴を最大5件ずつ取得します。</p></details>
+        <details><summary>更新パッチが失敗する</summary><ul><li>対象OBSToolを終了します。</li><li>対象exe名に<code>OBSTool</code>を含めます。</li><li>書き込み権限と空き容量を確認します。</li><li>最新パッチでも失敗する場合は通常版EXEへ置き換えます。</li></ul></details>
+        <details><summary>ログが文字化けする</summary><p>1.0.16以降の<code>npm start</code>はUTF-8へ切り替えます。配布版や外部収集で文字化けするときは、UTF-8 BOM付きの<code>%APPDATA%\obs-discord-overlay\logs\app.log</code>をメモ帳で開きます。UTF-8として読み込めない旧ログは起動時に<code>app.invalid-encoding.log</code>へ退避され、新しいログが作成されます。</p></details>
+        <details><summary>設定を初期化したい</summary><p>OBSToolを終了してAppDataフォルダーをバックアップします。表示設定は<code>user_config.json</code>と、存在する場合は<code>user_config.json.bak</code>、Discord承認は<code>rpc-auth.bin</code>を削除すると個別に初期化できます。</p></details>
+        <h3>問題報告に必要な情報</h3>
+        <ul><li>OBSToolのバージョン</li><li>発生時刻</li><li>操作手順</li><li>画面メッセージ</li><li><code>app.log</code></li></ul>
+        <div class="callout danger"><code>user_config.json</code>と<code>user_config.json.bak</code>には設定や認証情報が含まれる場合があります。そのまま公開しないでください。</div>
+      </section>
+
+      <section id="operator">
+        <h2>配布者・管理者向け</h2>
+        <h3>Discord側</h3>
+        <ul><li>DiscordアプリケーションとBotを用意し、対象サーバーへ一度招待します。</li><li>必要チャンネルの閲覧・履歴取得権限を付与します。</li><li>Message Content Intentを有効にします。</li><li>RPC/OAuthで<code>rpc</code>と<code>identify</code>を利用できる状態にします。</li></ul>
+        <p>Botの管理者権限は必須ではなく、OBSToolのDiscordスラッシュコマンドはありません。</p>
+        <h3>環境変数</h3>
+        <pre><code>DISCORD_BOT_TOKEN=
+DISCORD_RPC_CLIENT_ID=
+DISCORD_RPC_CLIENT_SECRET=
+DISCORD_RPC_REDIRECT_URI=http://127.0.0.1</code></pre>
+        <div class="callout danger">現在は<code>.env</code>をexeへ同梱します。画面で非表示でもBot TokenやClient Secretを抽出できるため、信頼できる相手だけへ配布してください。</div>
+        <h3>開発・ビルド</h3>
+        <pre><code>npm ci --include=dev
+npm start
+build.cmd --no-pause
+publish-github.cmd</code></pre>
+        <table><thead><tr><th>生成物</th><th>場所</th></tr></thead><tbody>
+          <tr><td>最新版</td><td><code>dist/latest/OBSTool.exe</code></td></tr>
+          <tr><td>全旧版対応パッチ</td><td><code>dist/latest/OBSTool-update.exe</code></td></tr>
+          <tr><td>バージョン別保管</td><td><code>releases/バージョン/SHA256/</code></td></tr>
+        </tbody></table>
+        <p><a href="https://github.com/kusaribito9310/obs_tool_distribute/blob/main/DISTRIBUTION.md">配布ガイド</a> / <a href="https://github.com/kusaribito9310/obs_tool_distribute/blob/main/PATCHING.md">パッチ更新ガイド</a> / <a href="https://github.com/kusaribito9310/obs_tool_distribute/blob/main/DEVELOPMENT.md">開発ガイド</a></p>
+      </section>
+    </main>
+  </div>
+  <footer>OBSTool 完全操作ガイド — このHTMLは外部ライブラリなしで単体表示・印刷できます。</footer>
+</body>
+</html>
