@@ -1,16 +1,16 @@
 # OBSTool 配布ページ
 
-DiscordのVC参加者とテキストチャットを、OBSのブラウザソースへ表示するWindows用ツールです。最新版は **1.0.30** です。
+DiscordのVC参加者とテキストチャットを、OBSのブラウザソースへ表示するWindows用ツールです。最新版は **1.0.31** です。
 
 ## ダウンロード
 
-[今回のパッチノート（1.0.30）](PATCH_NOTES_1.0.30.md)
+[今回のパッチノート（1.0.31）](PATCH_NOTES_1.0.31.md)
 
 - **[推奨：インストーラー OBSTool-Setup.exe](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool-Setup.exe)**
-- **[インストール不要：ZIP版（実行環境・操作ガイド一式）](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.30/OBSTool-1.0.30-folder.zip)**
+- **[インストール不要：ZIP版（実行環境・操作ガイド一式）](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.31/OBSTool-1.0.31-folder.zip)**
 - [従来の単体EXE OBSTool.exe](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool.exe)
 - [従来の単体EXE向け・全旧バージョン対応パッチ](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest/download/OBSTool-update.exe)
-- [1.0.30の署名付きアプリ内更新データ](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.30/OBSTool-1.0.30.obstool-update)
+- [1.0.31の署名付きアプリ内更新データ](https://github.com/kusaribito9310/obs_tool_distribute/releases/download/v1.0.31/OBSTool-1.0.31.obstool-update)
 - [全配布ファイル・リリースノート](https://github.com/kusaribito9310/obs_tool_distribute/releases/latest)
 
 インストーラー版と、展開してそのまま起動できるZIP版を選べます。どちらも必要な実行環境を同梱しており、Node.jsなどの追加インストールは不要です。インストーラー版はセットアップ中にデスクトップ・スタートメニューへの追加を個別に選べます。
@@ -33,9 +33,9 @@ DiscordのVC参加者とテキストチャットを、OBSのブラウザソー�
 
 - インストール時にショートカットの作成先を選べます。インストール先の `Uninstall OBSTool.exe`、またはWindowsの「インストールされているアプリ」から削除できます。設定・プリセット・認証情報は残します。
 - 実行中のバージョンは操作画面の左下とウィンドウタイトルに表示します。
-- 未保存の変更を表示し、「元に戻す」「やり直す」で編集中の設定・配置・画像を戻せます。チャットの表示方法は1つの選択にまとめ、画像や演出の設定は必要なときだけ表示します。
+- 「元に戻す」「やり直す」で編集中の設定・配置・画像を戻せます。VCごとの並び方・間隔・アイコンサイズは、VC名の右の「▼」で開きます。
 - プリセットには今編集中の内容をOBSに反映せず保存できます。キャラクター画像はファイルからも選べ、設定・プリセットに含めて持ち運べます。
-- 「設定」→「プリセット」で保存・読み込み・外部JSONの取り込みができます。同名の保存・取り込みでは上書き確認を表示し、キャンセルすれば元の内容を残します。同名が複数ある場合は最新の1件が対象です。保存先は `%APPDATA%\obs-discord-overlay\presets` です。
+- 「設定」→「プリセット」で保存・読み込み・外部JSONの取り込みができ、選択したプリセットの上書き・削除もできます。同名の保存・取り込みでは上書き確認を表示し、キャンセルすれば元の内容を残します。同名が複数ある場合は最新の1件が対象です。保存先は `%APPDATA%\obs-discord-overlay\presets` です。
 - 登録ユーザーの「変更」でID・名前・画像を編集できます。IDを変更しても位置・サイズを引き継ぎ、変更先に設定がある場合は上書きを止めます。
 - IDが未定なら空欄で仮ユーザーを追加し、仮アイコンや画像で事前配置できます。後からIDを指定しても配置を引き継ぎます。仮ユーザーはプレビュー専用です。
 - 設定の保存に失敗した場合は変更前の設定を維持します。正常な設定を1世代バックアップし、設定ファイルの破損・欠落時にはバックアップを読み込みます。

@@ -119,6 +119,6 @@ Electron Builderの同梱対象は `package.json` の `build.files` にある `s
 
 ## GitHubへの配布
 
-配布専用のPublicリポジトリは `kusaribito9310/obs_tool_distribute` です。`build.cmd` が成功した後に `publish-github.cmd` を実行すると、現在のバージョンのReleaseを作成し、`dist/latest/OBSTool.exe` と `dist/latest/OBSTool-update.exe` をアップロードします。同じバージョンで再実行した場合は、そのRelease内の同名ファイルを更新します。
+配布専用のPublicリポジトリは `kusaribito9310/obs_tool_distribute` です。`build.cmd` と `npm run local-update:build` で現在のバージョンの配布物を作成してください。`publish-github.cmd` は単体EXE・旧形式パッチ・インストーラー・署名付き更新データ・ZIPをReleaseの下書きにアップロードし、各ファイルのSHA-256を照合してから公開します。公開済みの成果物を変更する場合は新しいバージョンを発行してください。
 
 GitHub CLIは不要です。WindowsのGit Credential ManagerでGitHubへログインしているか、開発環境だけに `GITHUB_TOKEN` を設定してください。トークンを `.env` へ入れないでください。`.env` は配布exeへ同梱されるためです。
